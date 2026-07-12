@@ -14,7 +14,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="flex justify-between items-end mb-24 relative"
           initial="hidden"
           whileInView="show"
@@ -35,7 +35,7 @@ export default function Projects() {
         <div className="flex flex-col gap-32">
 
           {/* Project 01 - SANTAFE */}
-          <motion.div 
+          <motion.div
             className="relative w-full md:w-2/3 group"
             initial="hidden"
             whileInView="show"
@@ -56,9 +56,9 @@ export default function Projects() {
                   Santafe
                 </h3>
                 {/* Sketch circle SVG */}
-                <motion.svg 
-                  className="absolute -inset-4 w-[120%] h-[150%] pointer-events-none stroke-[#34d399] stroke-2 fill-none sketch-arrow" 
-                  viewBox="0 0 100 100" 
+                <motion.svg
+                  className="absolute -inset-4 w-[120%] h-[150%] pointer-events-none stroke-[#34d399] stroke-2 fill-none sketch-arrow"
+                  viewBox="0 0 100 100"
                   preserveAspectRatio="none"
                   initial={{ pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
@@ -73,13 +73,13 @@ export default function Projects() {
                 Multi-branch restaurant management system with robust POS and analytics.
               </p>
 
-              <a href="https://santafe-fried.netlify.app/menu" target="_blank" rel="noopener noreferrer" className="group/btn flex items-center gap-4 font-label uppercase text-xs tracking-widest text-white w-fit">
+              <a href="https://santafe-restaurant.vercel.app/branches" target="_blank" rel="noopener noreferrer" className="group/btn flex items-center gap-4 font-label uppercase text-xs tracking-widest text-white w-fit">
                 View Case Study
                 <span className="w-12 h-[1px] bg-white group-hover/btn:w-24 group-hover/btn:bg-[#34d399] transition-all duration-300"></span>
               </a>
             </div>
             {/* Floating Santafe image — breaks card boundary */}
-            <motion.div 
+            <motion.div
               className="absolute -right-4 -bottom-16 md:-right-32 md:top-1/2 md:-translate-y-1/2 w-64 md:w-[450px] h-96 md:h-[550px] border border-white/10 z-20 grayscale group-hover:grayscale-0 transition-all duration-700 shadow-2xl overflow-hidden rotate-[2deg] group-hover:rotate-0 transition-transform duration-500"
               initial={{ x: 100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
@@ -95,7 +95,7 @@ export default function Projects() {
           </motion.div>
 
           {/* Project 02 - Athr Agency */}
-          <motion.div 
+          <motion.div
             className="relative w-full md:w-1/2 self-end group"
             initial="hidden"
             whileInView="show"
@@ -134,7 +134,7 @@ export default function Projects() {
                   Digital marketing agency website with fully automated ad-management system.
                 </p>
 
-                <a href="https://athr-agancy.netlify.app/" target="_blank" rel="noopener noreferrer" className="group/btn flex items-center gap-4 font-label uppercase text-xs tracking-widest text-white w-fit">
+                <a href="https://athr-agency.vercel.app/" target="_blank" rel="noopener noreferrer" className="group/btn flex items-center gap-4 font-label uppercase text-xs tracking-widest text-white w-fit">
                   View Case Study
                   <span className="w-12 h-[1px] bg-white group-hover/btn:w-24 group-hover/btn:bg-[#34d399] transition-all duration-300"></span>
                 </a>
@@ -143,7 +143,7 @@ export default function Projects() {
           </motion.div>
 
           {/* Project 03 - SKINTOPIA */}
-          <motion.div 
+          <motion.div
             className="relative w-full group mt-16"
             initial="hidden"
             whileInView="show"
@@ -155,8 +155,8 @@ export default function Projects() {
               <span className="font-display italic text-gray-400 text-lg mb-4">
                 Grid broken here
               </span>
-              <motion.svg 
-                className="w-12 h-16 sketch-arrow stroke-[#34d399] fill-none stroke-2 w-[50px]" 
+              <motion.svg
+                className="w-12 h-16 sketch-arrow stroke-[#34d399] fill-none stroke-2 w-[50px]"
                 viewBox="0 0 50 100"
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
