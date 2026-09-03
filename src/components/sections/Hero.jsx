@@ -19,9 +19,9 @@ export default function Hero() {
   }
 
   return (
-    <section id="about" className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
       {/* Background bleeding text */}
-      <motion.div 
+      <motion.div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] select-none pointer-events-none z-0"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 0.04, scale: 1 }}
@@ -32,7 +32,7 @@ export default function Hero() {
         </h1>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
         variants={container}
         initial="hidden"
@@ -40,21 +40,21 @@ export default function Hero() {
       >
         {/* Left Content */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <motion.span 
+          <motion.span
             variants={item}
             className="font-label uppercase tracking-widest text-[#34d399] text-xs mb-6 inline-block border border-[#34d399]/30 px-3 py-1"
           >
-            Selected Works 2024
+            Selected Works 2026
           </motion.span>
-          
-          <motion.h2 
+
+          <motion.h2
             variants={item}
             className="font-display italic font-black text-7xl md:text-8xl lg:text-9xl mb-8 leading-[0.9] tracking-tight"
           >
             Abdelrahman
           </motion.h2>
-          
-          <motion.p 
+
+          <motion.p
             variants={item}
             className="font-body font-light text-xl md:text-2xl text-gray-400 max-w-xl leading-relaxed"
           >
@@ -70,7 +70,7 @@ export default function Hero() {
         </div>
 
         {/* Right Content - Photo & Annotations */}
-        <motion.div 
+        <motion.div
           variants={item}
           className="lg:col-span-5 relative flex justify-center lg:justify-end mt-12 lg:mt-0"
         >
@@ -78,14 +78,16 @@ export default function Hero() {
             <img
               src={profileImg}
               alt="Abdelrahman — Frontend Developer"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover"
             />
           </div>
-          
+
           {/* Annotation for location */}
           <div className="absolute bottom-12 -left-16 md:-left-24 flex items-start gap-2">
-            <motion.svg 
-              className="w-16 h-16 sketch-arrow stroke-[#34d399] fill-none stroke-2 w-[80px]" 
+            <motion.svg
+              className="w-16 h-16 sketch-arrow stroke-[#34d399] fill-none stroke-2 w-[80px]"
               viewBox="0 0 100 100"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}

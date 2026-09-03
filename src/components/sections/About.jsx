@@ -131,12 +131,13 @@ export default function About() {
                         >
                             <motion.a
                                 href={personalInfo.cvUrl}
-                                download
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
                                 className="font-label text-xs font-bold uppercase tracking-widest text-black bg-white px-8 py-4 inline-block hover:bg-[#34d399] transition-colors duration-300 shadow-xl shadow-white/5"
                             >
-                                Download CV
+                                View CV
                             </motion.a>
 
                             <motion.a

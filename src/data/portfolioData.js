@@ -2,7 +2,7 @@ export const personalInfo = {
     name: 'Abdelrahman',
     nameDisplay: 'Abdo.',
     role: 'Frontend Developer',
-    tagline: 'Selected Works 2024',
+    tagline: 'Selected Works 2026',
     description:
         'A frontend developer from Egypt focusing on high-quality web experiences. Bridging the gap between pixel-perfect layouts and clean, modular code.',
     location: 'Cairo, Egypt 🇪🇬',
@@ -10,7 +10,7 @@ export const personalInfo = {
     github: 'https://github.com/3bdo168',
     linkedin: 'https://www.linkedin.com/in/abdo-mohamed-82721934a/',
     whatsapp: 'https://wa.me/201091873443',
-    cvUrl: '#',
+    cvUrl: '/cv.html',
 }
 
 export const projects = [

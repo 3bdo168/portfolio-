@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelrahman — Frontend Developer CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f0f13;
+      --surface:  #1a1a22;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #34d399;
+      --accent2:  #10b981;
+      --text:     #e5e5e5;
+      --muted:    #6b7280;
+      --muted2:   #4b5563;
+      --font-display: 'Newsreader', serif;
+      --font-body:    'Inter', sans-serif;
+      --font-label:   'Space Grotesk', sans-serif;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ─── PRINT BUTTON ─────────────────────────────── */
+    .print-btn-wrap {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 999;
+    }
+    .print-btn {
+      background: var(--accent);
+      color: #0f0f13;
+      border: none;
+      padding: 10px 24px;
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .print-btn:hover { background: #10b981; }
+
+    /* ─── LAYOUT ────────────────────────────────────── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    /* ─── HEADER ────────────────────────────────────── */
+    .cv-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    .cv-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+    .cv-role {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 12px;
+    }
+    .cv-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: right;
+    }
+    .cv-contacts a,
+    .cv-contacts span {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .cv-contacts a:hover { color: var(--accent); }
+
+    /* ─── SECTION ───────────────────────────────────── */
+    .cv-section {
+      margin-bottom: 48px;
+    }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-label span:first-child {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────── */
+    .about-text {
+      font-size: 15px;
+      color: #9ca3af;
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    /* ─── STATS ─────────────────────────────────────── */
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 24px;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── PROJECTS ──────────────────────────────────── */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .project-item {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 20px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-num {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted2);
+      padding-top: 4px;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .project-subtitle {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.65;
+      max-width: 480px;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      color: var(--muted);
+    }
+    .project-link {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      padding-top: 6px;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: #fff; }
+
+    /* ─── SKILLS ────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .skill-group-title {
+      font-family: var(--font-label);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-group-title.frontend { color: var(--accent); }
+    .skill-group-title.backend  { color: #a78bfa; }
+    .skill-group-title.integr   { color: #60a5fa; }
+    .skill-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-item {
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-item::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ─── STACK TABLE ───────────────────────────────── */
+    .stack-list {
+      list-style: none;
+    }
+    .stack-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .stack-item:hover { background: rgba(255,255,255,0.015); }
+    .stack-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .stack-detail {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────── */
+    .cv-footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cv-footer span {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+    .cv-footer .accent { color: var(--accent); }
+
+    /* ─── PRINT STYLES ──────────────────────────────── */
+    @media print {
+      @page {
+        size: A4;
+        margin: 18mm 18mm 18mm 18mm;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+
+      :root {
+        --bg:      #fff;
+        --surface: #f5f5f5;
+        --border:  #e0e0e0;
+        --text:    #111;
+        --muted:   #555;
+        --muted2:  #888;
+        --accent:  #059669;
+        --accent2: #059669;
+      }
+
+      .print-btn-wrap { display: none !important; }
+
+      .page { padding: 0; max-width: 100%; }
+
+      .cv-name { font-size: 52px !important; }
+
+      .cv-header {
+        padding-bottom: 24px;
+        margin-bottom: 32px;
+      }
+
+      .skill-group {
+        background: #f9f9f9 !important;
+        border-color: #ddd !important;
+      }
+
+      a { color: inherit !important; text-decoration: none !important; }
+
+      .project-item { break-inside: avoid; }
+      .cv-section   { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print Button (hidden on print) -->
+  <div class="print-btn-wrap">
+    <button class="print-btn" onclick="window.print()">⬇ Save as PDF</button>
+  </div>
+
+  <div class="page">
+
+    <!-- ── HEADER ─────────────────────────────────── -->
+    <header class="cv-header">
+      <div>
+        <h1 class="cv-name">Abdelrahman<br>Mohamed</h1>
+        <p class="cv-role">Frontend Developer</p>
+      </div>
+      <div class="cv-contacts">
+        <span>Cairo, Egypt 🇪🇬</span>
+        <a href="mailto:abdelrahmanmo147@gmail.com">abdelrahmanmo147@gmail.com</a>
+        <a href="https://wa.me/201091873443" target="_blank">+20 109 187 3443</a>
+        <a href="https://github.com/3bdo168" target="_blank">github.com/3bdo168</a>
+        <a href="https://www.linkedin.com/in/abdo-mohamed-82721934a/" target="_blank">linkedin.com/in/abdo-mohamed</a>
+      </div>
+    </header>
+
+    <!-- ── ABOUT ──────────────────────────────────── -->
+    <section class="cv-section">
+      <div class="section-label"><span>About</span></div>
+      <p class="about-text">
+        A frontend developer from Egypt focusing on high-quality web experiences.
+        Bridging the gap between pixel-perfect layouts and clean, modular code.
+        I believe the best code is invisible — the user never thinks about the implementation,
+        they just feel the result.
+      </p>
+      <div class="stats">
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Real Products<br>Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">1yr+</div>
+          <div class="stat-label">Production<br>Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client<br>Satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ───────────────────────────────── -->
+    <section class="cv-section">
+      <div class="section-label"><span>Selected Work</span></div>
+      <div class="projects-list">
+
+        <div class="project-item">
+          <span class="project-num">01</span>
+          <div>
+            <div class="project-title">Santafe</div>
+            <div class="project-subtitle">Restaurant Management System</div>
+            <p class="project-desc">
+              A full-scale multi-branch restaurant system with real-time orders, RBAC,
+              coupon management, and Paymob payment integration.
+            </p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Tailwind</span>
+              <span class="tag">Paymob</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://santafe-restaurant.vercel.app/branches" target="_blank">View →</a>
+        </div>
+
+        <div class="project-item">
+          <span class="project-num">02</span>
+          <div>
+            <div class="project-title">Athr Agency</div>
+            <div class="project-subtitle">Digital Marketing Agency</div>
+            <p class="project-desc">
+              Agency website with admin dashboard, custom pricing builder,
+              dark mode, and Firebase Auth.
+            </p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Tailwind v4</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://athr-agency.vercel.app/" target="_blank">View →</a>
+        </div>
+
+        <div class="project-item">
+          <span class="project-num">03</span>
+          <div>
+            <div class="project-title">Skintopia</div>
+            <div class="project-subtitle">Skincare E-commerce</div>
+            <p class="project-desc">
+              E-commerce platform for Egyptian skincare brand with Cloudinary,
+              Firebase, and local payment integrations.
+            </p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Cloudinary</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://skintopia01.netlify.app/" target="_blank">View →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── TECH STACK ─────────────────────────────── -->
+    <section class="cv-section">
+      <div class="section-label"><span>Tech Stack</span></div>
+      <ul class="stack-list">
+        <li class="stack-item">
+          <span class="stack-name">React &amp; Ecosystem</span>
+          <span class="stack-detail">Hooks · Context · Router · Vite</span>
+        </li>
+        <li class="stack-item">
+          <span class="stack-name">Firebase &amp; Backend</span>
+          <span class="stack-detail">Firestore · Auth · Storage · Rules</span>
+        </li>
+        <li class="stack-item">
+          <span class="stack-name">UI &amp; Animation</span>
+          <span class="stack-detail">Framer Motion · Tailwind v4 · CSS</span>
+        </li>
+        <li class="stack-item">
+          <span class="stack-name">Payments &amp; Integrations</span>
+          <span class="stack-detail">Paymob · Vodafone Cash · Cloudinary</span>
+        </li>
+        <li class="stack-item">
+          <span class="stack-name">Design Systems</span>
+          <span class="stack-detail">Figma · Component Architecture · TypeScript</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── SKILLS GRID ────────────────────────────── -->
+    <section class="cv-section">
+      <div class="section-label"><span>Capabilities</span></div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-title frontend">Frontend</div>
+          <div class="skill-items">
+            <span class="skill-item">React 19</span>
+            <span class="skill-item">Next.js</span>
+            <span class="skill-item">Tailwind v4</span>
+            <span class="skill-item">Framer Motion</span>
+            <span class="skill-item">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title backend">Backend &amp; DB</div>
+          <div class="skill-items">
+            <span class="skill-item">Firebase</span>
+            <span class="skill-item">Firestore</span>
+            <span class="skill-item">Node.js</span>
+            <span class="skill-item">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title integr">Integrations</div>
+          <div class="skill-items">
+            <span class="skill-item">Paymob</span>
+            <span class="skill-item">Cloudinary</span>
+            <span class="skill-item">Google Auth</span>
+            <span class="skill-item">Vodafone Cash</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ─────────────────────────────────── -->
+    <footer class="cv-footer">
+      <span>© 2026 Abdelrahman Mohamed</span>
+      <span class="accent">Frontend Developer — Cairo, Egypt</span>
+    </footer>
+
+  </div>
+</body>
+</html>

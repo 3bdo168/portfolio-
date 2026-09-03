@@ -6,11 +6,13 @@ import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
+import About from './components/sections/About'
 import Skills from './components/sections/Skills'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
 import CustomCursor from './components/ui/CustomCursor'
 import Preloader from './components/ui/Preloader'
+import ScrollToTop from './components/ui/ScrollToTop'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -44,6 +46,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#131318] text-[#e5e5e5] selection:bg-[#34d399] selection:text-black font-body overflow-x-hidden">
       <CustomCursor />
+      <ScrollToTop />
       <AnimatePresence mode="wait">
         {loading && <Preloader key="loader" />}
       </AnimatePresence>
@@ -52,6 +55,7 @@ export default function App() {
       <main>
         <Hero />
         <Projects />
+        <About />
         <Skills />
         <Contact />
       </main>
